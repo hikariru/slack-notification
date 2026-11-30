@@ -32,7 +32,7 @@
     "@cloudflare/workers-types": "^5.20261125.1",
     "@types/luxon": "^3.7.6",
     "oxfmt": "^0.6.0",
-    "oxlint": "^1.86.0",
+    "oxlint": "^1.95.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.11",
     "wrangler": "^4.143.0"
