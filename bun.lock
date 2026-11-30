@@ -8,7 +8,7 @@
         "@slack/logger": "^5.0.0",
         "luxon": "^3.7.2",
         "slack-cloudflare-workers": "^1.3.10",
-        "slack-web-api-client": "^1.1.14",
+        "slack-web-api-client": "^1.1.15",
       },
       "devDependencies": {
         "@cloudflare/vitest-plugin": "^1.3.1",
@@ -387,7 +387,7 @@
 
     "slack-edge": ["slack-edge@1.3.17", "", { "dependencies": { "slack-web-api-client": "^1.1.12" } }, "sha512-iiNbN+Vpfm1FDke6KLnY2X+YK3GXembqqjTEqd9nzW4FNkU+jQZ4gFeagZNEy69nDcFP4M7WgwZX8ikJKkyUJQ=="],
 
-    "slack-web-api-client": ["slack-web-api-client@1.1.14", "", {}, "sha512-6YDCbiAoPz97teNiIxSz7puF5Xa0/83MaNVjYr2GRU4uaxIrYx0iBgNUZe+zlIs1T7qmb/cXWuhNBu5Ny4LVng=="],
+    "slack-web-api-client": ["slack-web-api-client@1.1.15", "", {}, "sha512-9eyCbJrWZK6sdzIriK+B/dBNIrv8uv58976zRS7Iykvnxu+BLJPg5Cu9nqGKJGVa2qf+gd6mEEGwFMjpBELQTA=="],
 
     "source-map-js": ["source-map-js@1.2.2", "", {}, "sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw=="],
 
