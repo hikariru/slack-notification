@@ -1,86 +1,28 @@
 import { httpClient } from "../lib/httpClient";
-import logger from "../lib/logger";
 
-export enum PressureLevel {
-  Normal = "0",
-  Stable = "1",
-  Decreasing = "2",
-  Warning = "3",
-  Alert = "4",
+interface HourlyForecast {
+  time: string[];
+  temperature_2m: (number | null)[];
+  weather_code: (number | null)[];
+  pressure_msl: (number | null)[];
 }
 
-export enum WeatherType {
-  Sunny = "100",
-  Cloudy = "200",
-  Rainy = "300",
-}
-
-interface WeatherApiResponse {
-  place_name: string;
-  place_id: string;
-  prefectures_id: string;
-  dateTime: string;
-  yesterday: WeatherDataItem[];
-  today: WeatherDataItem[];
-  tomorrow: WeatherDataItem[];
-  day_after_tomorrow: WeatherDataItem[];
-}
-
-interface WeatherDataItem {
-  time: string;
-  weather: string;
-  temp: string;
-  pressure: string;
-  pressure_level: string;
-}
-
-interface WeatherItem {
-  time: string;
-  weather: WeatherType | string;
-  temp: string;
-  pressure: string;
-  pressureLevel: PressureLevel | string;
-}
-
-interface WeatherForecast {
-  placeName: string;
-  dateTime: string;
-  todayForecast: WeatherItem[];
-}
-
-const defaultWeatherForecast: WeatherForecast = {
-  placeName: "",
-  dateTime: "",
-  todayForecast: [],
+export const weatherRetriever = {
+  async getForecast(apiEndpoint: string) {
+    const { hourly } = await httpClient.get<{ hourly: HourlyForecast }>(apiEndpoint);
+    const pressures = new Map(hourly.time.map((time, i) => [time, hourly.pressure_msl[i]]));
+    return hourly.time.flatMap((time, i) => {
+      const [date, clock] = time.split("T");
+      const hour = Number(clock?.slice(0, 2));
+      if (!Number.isInteger(hour) || hour < 6 || hour > 21 || hour % 3 !== 0) return [];
+      const pressure = hourly.pressure_msl[i] ?? null;
+      const previous = pressures.get(`${date}T${String(hour - 3).padStart(2, "0")}:00`) ?? null;
+      const temp = hourly.temperature_2m[i] ?? null;
+      const weather = hourly.weather_code[i] ?? null;
+      if (pressure === null && temp === null && weather === null) return [];
+      const delta =
+        pressure !== null && previous !== null ? Number((pressure - previous).toFixed(1)) : null;
+      return [{ date, hour, temp, weather, delta }];
+    });
+  },
 };
-
-/**
- * 天気データ取得サービス
- * 天気予報APIからのデータ取得と基本的な処理を担当
- */
-export class WeatherRetriever {
-  /**
-   * 天気予報データを取得
-   */
-  async getForecast(apiEndpoint: string): Promise<WeatherForecast> {
-    try {
-      const json = await httpClient.get<WeatherApiResponse>(apiEndpoint);
-
-      const todayForecast = json.today.map((item) => ({
-        time: item.time,
-        weather: item.weather,
-        temp: item.temp,
-        pressure: item.pressure,
-        pressureLevel: item.pressure_level,
-      }));
-
-      return { placeName: json.place_name, dateTime: json.dateTime, todayForecast };
-    } catch (error) {
-      logger.error("Failed to fetch weather status:", error);
-      return defaultWeatherForecast;
-    }
-  }
-}
-
-export const weatherRetriever = new WeatherRetriever();
-export type { WeatherForecast, WeatherItem };

@@ -7,12 +7,7 @@ export default async function weatherStatusJob(env: Env): Promise<void> {
   const config = getWeatherJobConfig(env);
 
   try {
-    const notificationData = await weatherMessageFormatter.prepareWeatherNotification({
-      apiEndpoint: config.apiEndpoint,
-      timezone: config.timezone,
-      notificationHour: config.notificationHour,
-      pressureLevelThreshold: config.pressureLevelThreshold,
-    });
+    const notificationData = await weatherMessageFormatter.prepareWeatherNotification(config);
 
     if (!notificationData) {
       logger.warn("Weather data not available, skipping notification");

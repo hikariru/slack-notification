@@ -6,7 +6,9 @@ Cloudflare Workers上で動作する個人用Slack通知Bot。
 
 * `/ping` スラッシュコマンド
 * `app_mention` イベントへの応答
-* Cron Triggers経由で室温・湿度（Nature Remo）と天気予報（気象庁データ）をSlackへ定期投稿
+* Cron Triggers経由で室温・湿度（Nature Remo）と天気予報（Open-Meteo）をSlackへ定期投稿
+
+毎朝6時（日本時間）に、宇都宮市の6〜21時の予報を3時間刻みで投稿する。気圧の変化は絵文字だけで表示する。海面更正気圧の3時間の低下幅が1、2、4 hPaに達したら順に ⤵️、⚠️、💣 を使い、2 hPa以上の上昇は ⤴️ とする。比較できない時刻は気圧アイコンを省く。地域の変更時は wrangler.jsonc の FORECAST_LATITUDE、FORECAST_LONGITUDE、FORECAST_PLACE_NAME をまとめて更新する。
 
 ## 開発
 

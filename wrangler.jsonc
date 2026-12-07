@@ -15,7 +15,9 @@
     "crons": ["0 */3 * * *", "0 21 * * *"]
   },
   "vars": {
-    "FORECAST_AREA_ID": "09201",
+    "FORECAST_LATITUDE": "36.5551",
+    "FORECAST_LONGITUDE": "139.8828",
+    "FORECAST_PLACE_NAME": "宇都宮市",
     "TIMEZONE": "Asia/Tokyo"
   }
 }

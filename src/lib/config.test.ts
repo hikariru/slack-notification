@@ -49,19 +49,10 @@ describe("getWeatherJobConfig", () => {
   it("builds config using WEATHER_CHANNEL_ID and default area/timezone", () => {
     const config = getWeatherJobConfig(baseEnv);
 
-    expect(config).toEqual({
-      apiEndpoint: "https://zutool.jp/api/getweatherstatus/13101",
-      notificationHour: 6,
-      pressureLevelThreshold: 2,
-      timezone: "Asia/Tokyo",
-      slackBotToken: "xoxb-test",
-      slackChannelId: "C_WEATHER",
-    });
-  });
-
-  it("respects a custom FORECAST_AREA_ID", () => {
-    const config = getWeatherJobConfig({ ...baseEnv, FORECAST_AREA_ID: "40010" });
-    expect(config.apiEndpoint).toBe("https://zutool.jp/api/getweatherstatus/40010");
+    const url = new URL(config.apiEndpoint);
+    expect(url.origin).toBe("https://api.open-meteo.com");
+    expect(url.searchParams.get("timezone")).toBe("Asia/Tokyo");
+    expect(config.slackChannelId).toBe("C_WEATHER");
   });
 
   it("falls back to GENERAL_CHANNEL_ID when WEATHER_CHANNEL_ID is absent", () => {

@@ -1,13 +1,7 @@
-import { PressureLevel } from "./WeatherRetriever";
-
-const PRESSURE_ICONS: Record<PressureLevel, string> = {
-  [PressureLevel.Normal]: ":ok:",
-  [PressureLevel.Stable]: ":ok:",
-  [PressureLevel.Decreasing]: ":arrow_heading_down:",
-  [PressureLevel.Warning]: ":warning:",
-  [PressureLevel.Alert]: ":bomb:",
-};
-
-export const getPressureIcon = (type: PressureLevel | string): string => {
-  return PRESSURE_ICONS[type as PressureLevel] ?? ":innocent:";
-};
+export function getPressureIcon(delta: number): string {
+  if (delta <= -4) return ":bomb:";
+  if (delta <= -2) return ":warning:";
+  if (delta <= -1) return ":arrow_heading_down:";
+  if (delta >= 2) return ":arrow_heading_up:";
+  return ":ok:";
+}

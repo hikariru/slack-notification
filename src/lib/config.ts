@@ -4,7 +4,9 @@ export interface Env {
   NATURE_REMO_TOKEN?: string;
   GENERAL_CHANNEL_ID?: string;
   WEATHER_CHANNEL_ID?: string;
-  FORECAST_AREA_ID?: string;
+  FORECAST_LATITUDE?: string;
+  FORECAST_LONGITUDE?: string;
+  FORECAST_PLACE_NAME?: string;
   TIMEZONE?: string;
 }
 
@@ -38,25 +40,28 @@ export const getRemoJobConfig = (env: Env): RemoJobConfig => ({
 
 export interface WeatherJobConfig {
   apiEndpoint: string;
-  notificationHour: number;
-  pressureLevelThreshold: number;
-  timezone: string;
+  placeName: string;
   slackBotToken: string;
   slackChannelId: string;
 }
 
 export const getWeatherJobConfig = (env: Env): WeatherJobConfig => {
-  const areaId = env.FORECAST_AREA_ID || "13101";
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.search = new URLSearchParams({
+    latitude: env.FORECAST_LATITUDE || "35.69",
+    longitude: env.FORECAST_LONGITUDE || "139.75",
+    timezone: env.TIMEZONE || "Asia/Tokyo",
+    forecast_days: "1",
+    hourly: "temperature_2m,weather_code,pressure_msl",
+  }).toString();
   const slackChannelId = env.WEATHER_CHANNEL_ID || env.GENERAL_CHANNEL_ID;
   if (!slackChannelId) {
     throw new Error("WEATHER_CHANNEL_ID or GENERAL_CHANNEL_ID is required");
   }
 
   return {
-    apiEndpoint: `https://zutool.jp/api/getweatherstatus/${areaId}`,
-    notificationHour: 6,
-    pressureLevelThreshold: 2,
-    timezone: env.TIMEZONE || "Asia/Tokyo",
+    apiEndpoint: url.toString(),
+    placeName: env.FORECAST_PLACE_NAME || "東京",
     slackBotToken: requireString(env, "SLACK_BOT_TOKEN"),
     slackChannelId,
   };
