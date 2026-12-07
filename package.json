@@ -28,7 +28,7 @@
     "slack-web-api-client": "^1.1.15"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.9.2",
+    "@cloudflare/vitest-plugin": "^1.10.3",
     "@cloudflare/workers-types": "^5.20261201.1",
     "@types/luxon": "^3.7.6",
     "oxfmt": "^0.81.0",
