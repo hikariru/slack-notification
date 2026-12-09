@@ -51,7 +51,7 @@ export const getWeatherJobConfig = (env: Env): WeatherJobConfig => {
     latitude: env.FORECAST_LATITUDE || "35.69",
     longitude: env.FORECAST_LONGITUDE || "139.75",
     timezone: env.TIMEZONE || "Asia/Tokyo",
-    forecast_days: "1",
+    forecast_days: "2",
     hourly: "temperature_2m,weather_code,pressure_msl",
   }).toString();
   const slackChannelId = env.WEATHER_CHANNEL_ID || env.GENERAL_CHANNEL_ID;
