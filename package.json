@@ -31,7 +31,7 @@
     "@cloudflare/vitest-plugin": "^1.10.3",
     "@cloudflare/workers-types": "^5.20261201.1",
     "@types/luxon": "^3.7.6",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
