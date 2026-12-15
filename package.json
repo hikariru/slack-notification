@@ -25,7 +25,8 @@
     "@slack/logger": "^5.0.0",
     "luxon": "^3.7.2",
     "slack-cloudflare-workers": "^1.3.10",
-    "slack-web-api-client": "^1.1.15"
+    "slack-web-api-client": "^1.1.15",
+    "suncalc": "^2.1.4"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.11.1",

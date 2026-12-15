@@ -5,6 +5,7 @@ import appMentionEvent from "./listeners/events/app_mention";
 import pingCommand from "./listeners/commands/ping";
 import remoStatusJob from "./listeners/scheduled/remoStatus";
 import { resolveScheduledJob } from "./listeners/scheduled/resolveScheduledJob";
+import sunStatusJob from "./listeners/scheduled/sunStatus";
 import weatherStatusJob from "./listeners/scheduled/weatherStatus";
 
 export default {
@@ -21,6 +22,8 @@ export default {
       ctx.waitUntil(remoStatusJob(env));
     } else if (job === "weatherStatus") {
       ctx.waitUntil(weatherStatusJob(env));
+    } else if (job === "sunStatus") {
+      ctx.waitUntil(sunStatusJob(env, controller.scheduledTime));
     } else {
       logger.warn(`Unrecognized cron expression: ${controller.cron}`);
     }

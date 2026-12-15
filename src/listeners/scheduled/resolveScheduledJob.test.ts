@@ -10,6 +10,10 @@ describe("resolveScheduledJob", () => {
     expect(resolveScheduledJob("0 21 * * *")).toBe("weatherStatus");
   });
 
+  it("checks sunrise and sunset every minute", () => {
+    expect(resolveScheduledJob("* * * * *")).toBe("sunStatus");
+  });
+
   it("returns null for an unrecognized cron expression", () => {
     expect(resolveScheduledJob("*/5 * * * *")).toBeNull();
   });
